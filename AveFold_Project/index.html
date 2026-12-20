@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Malik Javed | Personal Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #F5F1E8;
+      --surface: #FFFCF5;
+      --text: #29251F;
+      --muted: #625B52;
+      --line: #DED5C7;
+      --control-line: #887968;
+      --accent: #A84316;
+      --soft: #F8E8D7;
+      --button-text: #FFFCF5;
+      --banner-start: #74300F;
+      --banner-mid: #A84316;
+      --banner-end: #B65A25;
+      --banner-ink: #F8D8B4;
+      --banner-text: #FFFCF5;
+      --avatar-bg: #F5E1CE;
+      --avatar-text: #81350F;
+      --avatar-shadow: rgba(196, 106, 50, .13);
+      --hover-shadow: rgba(196, 106, 50, .22);
+      --shadow: 0 20px 60px rgba(65, 43, 25, .12);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101010;
+      --surface: #1B1B1B;
+      --text: #F4F1E8;
+      --muted: #BDB9AE;
+      --line: #383838;
+      --control-line: #77736B;
+      --accent: #F5D547;
+      --soft: #302A15;
+      --button-text: #101010;
+      --banner-start: #302811;
+      --banner-mid: #514219;
+      --banner-end: #6A581E;
+      --banner-ink: #D9BD52;
+      --banner-text: #F4F1E8;
+      --avatar-bg: #393321;
+      --avatar-text: #F5D547;
+      --avatar-shadow: rgba(0, 0, 0, .13);
+      --hover-shadow: rgba(217, 189, 82, .22);
+      --shadow: 0 20px 60px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .shell { width: min(100% - 48px, 880px); margin: 0 auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 26px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: var(--button-text);
+      font-size: 19px;
+    }
+    .theme-button, .copy-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 12px;
+      font-weight: 650;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .theme-button {
+      padding: 9px 14px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--control-line);
+    }
+    .theme-button:hover { background: var(--soft); }
+    svg { display: block; }
+    .icon { width: 19px; height: 19px; flex: none; }
+    main { padding: 22px 0 64px; }
+    .profile {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .banner {
+      height: 176px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, var(--banner-start), var(--banner-mid) 58%, var(--banner-end));
+    }
+    .banner svg { width: 100%; height: 100%; position: absolute; inset: 0; }
+    .banner-label {
+      position: absolute;
+      top: 20px;
+      left: 28px;
+      color: var(--banner-text);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .content { padding: 0 36px 32px; }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 102px;
+      height: 102px;
+      margin-top: -49px;
+      border: 5px solid var(--surface);
+      border-radius: 25px;
+      background: var(--avatar-bg);
+      color: var(--avatar-text);
+      font-size: 2.15rem;
+      font-weight: 750;
+      letter-spacing: -.06em;
+      box-shadow: 0 5px 14px var(--avatar-shadow);
+    }
+    h1 { margin: 17px 0 2px; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -.045em; }
+    .role { margin: 0; color: var(--muted); font-size: clamp(1.08rem, 2.5vw, 1.3rem); }
+    .details {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 26px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    h2 { margin: 0 0 12px; font-size: 1rem; font-weight: 700; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .skills li {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    .copy-button {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: var(--button-text);
+    }
+    .copy-button:hover { transform: translateY(-2px); box-shadow: 0 5px 14px var(--hover-shadow); }
+    .copy-button:active, .theme-button:active { transform: translateY(1px); }
+    .status { min-height: 1.5em; margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
+    .footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 18px 0; }
+    /* Temporary theme effects stay outside the card and never receive input. */
+    .bird-effect {
+      position: fixed;
+      inset: auto 0 0;
+      height: min(150px, 25vh);
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .flight-bird {
+      position: absolute;
+      bottom: 0;
+      width: clamp(48px, 8vw, 90px);
+      height: auto;
+      opacity: 0;
+    }
+    .flight-bird svg { width: 100%; height: auto; }
+    .owl-flight { animation: owl-rise 2.2s ease-in-out both; }
+    .morning-flight { animation: morning-flight 2.5s ease-in-out both; }
+    .flight-bird .wing {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: wing-beat .48s ease-in-out infinite alternate;
+    }
+    .morning-flight .wing { animation-duration: .3s; }
+    @keyframes owl-rise {
+      0% { opacity: 0; transform: translate(0, 65px); }
+      22% { opacity: .8; }
+      65% { opacity: .8; transform: translate(var(--drift), -65px); }
+      100% { opacity: 0; transform: translate(var(--drift), -100px); }
+    }
+    @keyframes morning-flight {
+      0% { opacity: 0; transform: translate(-100px, 20px); }
+      18% { opacity: .8; }
+      78% { opacity: .8; }
+      100% { opacity: 0; transform: translate(calc(100vw + 100px), -45px); }
+    }
+    @keyframes wing-beat {
+      from { transform: scaleY(.78); }
+      to { transform: scaleY(1.08); }
+    }
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 28px, 880px); }
+      .topbar { padding: 16px 0; }
+      main { padding: 10px 0 30px; }
+      .banner { height: 132px; }
+      .banner-label { left: 20px; top: 16px; }
+      .content { padding: 0 20px 22px; }
+      .avatar { width: 84px; height: 84px; margin-top: -38px; border-radius: 21px; }
+      .details { grid-template-columns: 1fr; gap: 22px; margin-top: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+      .bird-effect { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span> Profile</div>
+      <button class="theme-button" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+    <main>
+      <article class="profile" aria-labelledby="profile-name">
+        <div class="banner" aria-hidden="true">
+          <span class="banner-label">Developer profile</span>
+          <svg viewBox="0 0 880 176" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M28 0H0V28" stroke="#fff" stroke-opacity=".12"/>
+              </pattern>
+            </defs>
+            <path fill="url(#grid)" d="M0 0h880v176H0z"/>
+            <g stroke="var(--banner-ink)" stroke-opacity=".38" stroke-width="1.5">
+              <path d="m480 176 88-98 84 44 87-91 141 63M568 78l49-78m35 122 28 54m59-145 21-31m-21 31 63 117 78-54"/>
+              <circle cx="568" cy="78" r="5" fill="var(--banner-ink)"/>
+              <circle cx="652" cy="122" r="5" fill="var(--banner-ink)"/>
+              <circle cx="739" cy="31" r="5" fill="var(--banner-ink)"/>
+              <circle cx="802" cy="148" r="4" fill="var(--banner-ink)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="content">
+          <div class="avatar" aria-hidden="true">MJ</div>
+          <h1 id="profile-name">Malik Javed</h1>
+          <p class="role">AI &amp; Software Developer</p>
+          <div class="details">
+            <section aria-labelledby="skills-title">
+              <h2 id="skills-title">Technical skills</h2>
+              <ul class="skills">
+                <li>Python</li>
+                <li>JavaScript</li>
+                <li>Machine Learning</li>
+              </ul>
+            </section>
+            <section aria-labelledby="contact-title">
+              <h2 id="contact-title">Contact</h2>
+              <button class="copy-button" id="copy-email" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                Copy email
+              </button>
+              <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+        </div>
+      </article>
+      <footer class="footer">Software Engineer · Personal Profile</footer>
+    </main>
+  </div>
+  <script>
+    const EMAIL_ADDRESS = "malik14.javed@gmail.com";
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+    const copyStatus = document.getElementById("copy-status");
+
+    function setTheme(theme) {
+      const dark = theme === "dark";
+      root.dataset.theme = dark ? "dark" : "light";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeLabel.textContent = dark ? "Light mode" : "Dark mode";
+    }
+
+    // Storage may be unavailable in some private browsing configurations.
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem("profile-theme"); } catch (_) {}
+    setTheme(savedTheme === "dark" || savedTheme === "light"
+      ? savedTheme
+      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+    // The silhouettes are decorative and exist only during a transition.
+    const owlShape = `
+      <svg viewBox="0 0 120 90" aria-hidden="true">
+        <g fill="#9aaec8">
+          <path class="wing" d="M53 43 Q34 19 4 14 Q13 25 23 32 L12 29 Q22 42 34 45 L25 44 Q36 55 53 54Z"/>
+          <path class="wing" d="M67 43 Q86 19 116 14 Q107 25 97 32 L108 29 Q98 42 86 45 L95 44 Q84 55 67 54Z"/>
+          <path d="M48 39 L46 23 L55 28 Q60 26 65 28 L74 23 L72 39 Q79 51 68 65 L64 78 L60 74 L56 78 L52 65 Q41 51 48 39Z"/>
+        </g>
+        <g fill="#dce5ef">
+          <ellipse cx="54" cy="39" rx="6" ry="8"/>
+          <ellipse cx="66" cy="39" rx="6" ry="8"/>
+        </g>
+        <g fill="#34465d"><circle cx="55" cy="39" r="2"/><circle cx="65" cy="39" r="2"/>
+          <path d="M57 45 L63 45 L60 50Z"/></g>
+      </svg>`;
+    const morningShape = `
+      <svg viewBox="0 0 120 90" aria-hidden="true">
+        <g fill="#607b91">
+          <path class="wing" d="M54 49 Q43 29 23 13 Q45 17 64 42 L70 48Z"/>
+          <path d="M22 55 L5 49 L18 59 L8 66 L35 61 Q52 72 71 58 Q83 50 88 39 Q91 32 99 36 L108 40 L99 43 Q93 53 79 56 Q67 70 45 66Z"/>
+        </g>
+        <circle cx="96" cy="39" r="1.7" fill="#e5edf4"/>
+      </svg>`;
+    let flightLayer = null;
+    let flightTimer = null;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function clearFlight() {
+      clearTimeout(flightTimer);
+      if (flightLayer) flightLayer.remove();
+      flightLayer = null;
+    }
+
+    function showFlight(dark) {
+      clearFlight();
+      if (motionPreference.matches) return;
+      flightLayer = document.createElement("div");
+      flightLayer.className = "bird-effect";
+      flightLayer.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 2; i++) {
+        const bird = document.createElement("div");
+        bird.className = "flight-bird " + (dark ? "owl-flight" : "morning-flight");
+        bird.innerHTML = dark ? owlShape : morningShape;
+        bird.style.left = dark ? (i === 0 ? "12%" : "75%") : "-100px";
+        bird.style.bottom = i === 0 ? "0" : "-12px";
+        bird.style.setProperty("--drift", i === 0 ? "35px" : "-35px");
+        if (i === 1) {
+          bird.style.animationDelay = ".18s";
+          bird.style.width = "clamp(40px, 6vw, 70px)";
+        }
+        flightLayer.appendChild(bird);
+      }
+      document.body.appendChild(flightLayer);
+      flightTimer = setTimeout(clearFlight, 2800);
+    }
+
+    // Each click replaces any previous call. The short-lived context is closed
+    // when the final tone ends, or immediately when another call starts.
+    let callContext = null;
+    function stopCall() {
+      const previous = callContext;
+      callContext = null;
+      if (previous && previous.state !== "closed") {
+        try { previous.close().catch(() => {}); } catch (_) {}
+      }
+    }
+
+    async function playCall(dark) {
+      stopCall();
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      let context;
+      try {
+        context = new AudioContextClass();
+        callContext = context;
+        if (context.state === "suspended") await context.resume();
+        if (callContext !== context || context.state !== "running") {
+          if (callContext === context) stopCall();
+          return;
+        }
+        const start = context.currentTime + .02;
+        // Owl calls descend softly; the cuckoo uses a distinct two-note interval.
+        const notes = dark
+          ? [[0, .43, 410, 345], [.53, .48, 360, 300]]
+          : [[0, .25, 730, 690], [.31, .38, 570, 530]];
+        notes.forEach(([offset, duration, from, to], index) => {
+          const time = start + offset;
+          const envelope = context.createGain();
+          envelope.gain.setValueAtTime(0, time);
+          envelope.gain.linearRampToValueAtTime(.045, time + duration * .25);
+          envelope.gain.linearRampToValueAtTime(0, time + duration);
+          envelope.connect(context.destination);
+          const tone = context.createOscillator();
+          tone.type = "sine";
+          tone.frequency.setValueAtTime(from, time);
+          tone.frequency.exponentialRampToValueAtTime(to, time + duration);
+          tone.connect(envelope);
+          // A quiet overtone gives the call a softer, more natural timbre.
+          const overtone = context.createOscillator();
+          const toneMix = context.createGain();
+          toneMix.gain.setValueAtTime(dark ? .10 : .16, time);
+          overtone.type = "sine";
+          overtone.frequency.setValueAtTime(from * 2, time);
+          overtone.frequency.exponentialRampToValueAtTime(to * 2, time + duration);
+          overtone.connect(toneMix);
+          toneMix.connect(envelope);
+          if (index === notes.length - 1) {
+            tone.onended = () => { if (callContext === context) stopCall(); };
+          }
+          tone.start(time);
+          overtone.start(time);
+          tone.stop(time + duration);
+          overtone.stop(time + duration);
+        });
+      } catch (_) {
+        if (callContext === context) stopCall();
+      }
+    }
+
+    window.addEventListener("pagehide", () => { clearFlight(); stopCall(); });
+    themeToggle.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(next);
+      try { localStorage.setItem("profile-theme", next); } catch (_) {}
+      showFlight(next === "dark");
+      playCall(next === "dark");
+    });
+
+    // The fallback also supports opening the file directly in a browser.
+    function fallbackCopy(text) {
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      const previousFocus = document.activeElement;
+      document.body.appendChild(field);
+      let copied = false;
+      try {
+        field.select();
+        copied = document.execCommand("copy");
+      } finally {
+        const restoreFocus = document.activeElement === field;
+        field.remove();
+        if (restoreFocus && previousFocus?.isConnected) previousFocus.focus();
+      }
+      return copied;
+    }
+    document.getElementById("copy-email").addEventListener("click", async () => {
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(EMAIL_ADDRESS);
+          copied = true;
+        }
+      } catch (_) {}
+      if (!copied) {
+        try { copied = fallbackCopy(EMAIL_ADDRESS); } catch (_) {}
+      }
+      copyStatus.textContent = copied ? "Email copied." : "Could not copy email. Please try again.";
+    });
+  </script>
+</body>
+</html>
